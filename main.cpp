@@ -1,4 +1,5 @@
 #include <iostream>
+#include <set>
 #include <sstream>
 #include <string>
 
@@ -27,15 +28,26 @@ string cleanWord(const string& word) {
 int main() {
     string text = "кот и пёс. кот спит, а пёс играет. кот и пёс друзья!";
     cout << "Текст: " << text << endl;
-    cout << "Слова в тексте:" << endl;
 
+    set<string> words;
     istringstream stream(text);
     string word;
     while (stream >> word) {
         string cleaned = cleanWord(word);
         if (!cleaned.empty()) {
-            cout << cleaned << endl;
+            words.insert(cleaned);
         }
     }
+
+    cout << "Уникальные слова: ";
+    bool first = true;
+    for (const string& item : words) {
+        if (!first) {
+            cout << ", ";
+        }
+        cout << item;
+        first = false;
+    }
+    cout << endl;
     return 0;
 }
