@@ -49,5 +49,6 @@ int main() {
         first = false;
     }
     cout << endl;
+    cout << "Количество уникальных слов: " << words.size() << endl;
     return 0;
 }
