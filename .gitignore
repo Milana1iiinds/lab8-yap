@@ -1,0 +1,9 @@
+.vs/
+x64/
+Debug/
+*.user
+*.suo
+*.pdb
+*.ilk
+*.obj
+*.exe
